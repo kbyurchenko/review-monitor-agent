@@ -1,0 +1,12 @@
+data/
+__pycache__/
+*.log
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+*.key

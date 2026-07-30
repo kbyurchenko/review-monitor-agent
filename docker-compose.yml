@@ -1,0 +1,12 @@
+# On-demand container: docker compose run --rm reviews <scrape|watch|analyze>
+services:
+  reviews:
+    build: .
+    image: reviews-agent
+    volumes:
+      - .:/app
+      - ${KEYS_HOST_DIR:-./keys}:/keys:ro
+    environment:
+      KEYS_DIR: /keys
+      DATA_DIR: /app/data
+    entrypoint: ["python", "main.py"]
